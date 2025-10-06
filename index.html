@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candle Cost Calculator (ZAR)</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top"
+       style="background-color: var(--secondary-black); border-bottom:1px solid var(--dark-gold);">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-fire me-2"></i>Candle Cost Calculator
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#calcNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="calcNavbar">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#calculator">Calculator</a></li>
+          <li class="nav-item"><a class="nav-link" href="#results">Results</a></li>
+          <li class="nav-item">
+            <a class="btn btn-gold ms-lg-3" href="landing.html"><i class="fas fa-home me-1"></i>Home</a>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-gold ms-3" data-bs-toggle="modal" data-bs-target="#memberModal">
+              <i class="fas fa-user-plus me-1"></i>Become a Member
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Member Modal -->
+  <div class="modal fade" id="memberModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content" style="background-color: var(--secondary-black); color: var(--text-light); border: 1px solid var(--dark-gold);">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Join as a Member</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeX9E8ghaNNp1q1TB1aCKSrgl4ql_KN6uD69BfeZ9PjITiBbw/viewform?embedded=true"
+                  width="100%" height="700" frameborder="0">Loading…</iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calculator + Results -->
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Calculator Column -->
+      <div class="col-md-7 col-lg-8 mb-4">
+        <h1 class="calculator-title">Candle Cost Calculator (ZAR)</h1>
+        <div class="card">
+          <div class="card-header">
+            <h5><i class="fas fa-calculator me-2"></i>Calculate Your Candle Costs</h5>
+          </div>
+          <div class="card-body">
+            <form id="candleForm">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="quantity" class="form-label">Quantity</label>
+                  <input type="number" class="form-control" id="quantity" value="1">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="sizingMethod" class="form-label">Sizing Method</label>
+                  <select class="form-select" id="sizingMethod">
+                    <option value="volume">Container Volume</option>
+                    <option value="dimensions">Container Dimensions</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Volume -->
+              <div id="volumeInputs" class="mb-3">
+                <label class="form-label">Container Volume</label>
+                <div class="input-group">
+                  <input type="number" class="form-control" id="containerMl">
+                  <select class="form-select" id="volumeUnit" style="max-width:100px;">
+                    <option value="ml">ml</option>
+                    <option value="l">l</option>
+                    <option value="oz">fl oz</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Dimensions -->
+              <div id="dimensionsInputs" style="display:none;">
+                <div class="mb-3">
+                  <label class="form-label">Container Diameter</label>
+                  <div class="input-group">
+                    <input type="number" class="form-control" id="diameter">
+                    <select class="form-select" id="dimensionUnit" style="max-width:100px;">
+                      <option value="cm">cm</option>
+                      <option value="mm">mm</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Container Height</label>
+                  <div class="input-group">
+                    <input type="number" class="form-control" id="height">
+                    <span class="input-group-text dimension-unit-display">cm</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fragrance load -->
+              <div class="mb-3">
+                <label class="form-label">Fragrance Load (%)</label>
+                <input type="number" class="form-control" id="fragranceLoad" value="10">
+              </div>
+
+              <div class="row">
+                <!-- Wax -->
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Wax Price per kg (R)</label>
+                  <div class="input-group">
+                    <input type="number" class="form-control" id="waxPrice">
+                    <button type="button" id="findWaxSuppliers" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#waxModal">
+                      <i class="fas fa-search me-1"></i>Find
+                    </button>
+                  </div>
+                </div>
+                <!-- Fragrance -->
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Fragrance Price per kg (R)</label>
+                  <div class="input-group">
+                    <input type="number" class="form-control" id="fragrancePrice">
+                    <button type="button" id="findFragranceSuppliers" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#fragranceModal">
+                      <i class="fas fa-search me-1"></i>Find
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <!-- Container -->
+                <div class="col-md-4 mb-3">
+                  <label class="form-label">Container Price (R)</label>
+                  <div class="input-group">
+                    <input type="number" class="form-control" id="containerPrice">
+                    <button type="button" id="findContainerSuppliers" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#containerModal">
+                      <i class="fas fa-search me-1"></i>Find
+                    </button>
+                  </div>
+                </div>
+                <!-- Wick -->
+                <div class="col-md-4 mb-3">
+                  <label class="form-label">Wick Price (R)</label>
+                  <div class="input-group">
+                    <input type="number" class="form-control" id="wickPrice">
+                    <button type="button" id="findWickSuppliers" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#wickModal">
+                      <i class="fas fa-search me-1"></i>Find
+                    </button>
+                  </div>
+                </div>
+                <!-- Label -->
+                <div class="col-md-4 mb-3">
+                  <label class="form-label">Label Price (R)</label>
+                  <div class="input-group">
+                    <input type="number" class="form-control" id="labelPrice">
+                    <button type="button" id="findLabelSuppliers" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#labelModal">
+                      <i class="fas fa-search me-1"></i>Find
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Profit Margin (%)</label>
+                <input type="number" class="form-control" id="profitMargin" value="0">
+              </div>
+
+              <button type="button" id="calculateBtn" class="btn btn-primary btn-lg w-100">
+                <i class="fas fa-calculator me-2"></i>Calculate
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Column -->
+      <div class="col-md-5 col-lg-4">
+        <div class="results-container">
+          <h2 class="results-title"><i class="fas fa-chart-pie me-2"></i>Results</h2>
+          <div id="results">
+            <div class="no-results">
+              <i class="fas fa-calculator d-block"></i>
+              <p>Enter your candle details and click "Calculate" to see results</p>
+            </div>
+          </div>
+		  
+		  <div class="text-center mt-4">
+  <button type="button" id="createOrderBtn" class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#orderModal">
+    <i class="fas fa-box me-2"></i>Create Order
+  </button>
+</div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supplier Modals -->
+  <div class="modal fade" id="waxModal" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><h5>Wax Suppliers</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="waxSuppliersResults"></div></div></div></div>
+  <div class="modal fade" id="fragranceModal" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><h5>Fragrance Suppliers</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="fragranceSuppliersResults"></div></div></div></div>
+  <div class="modal fade" id="containerModal" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><h5>Container Suppliers</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="containerSuppliersResults"></div></div></div></div>
+  <div class="modal fade" id="wickModal" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><h5>Wick Suppliers</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="wickSuppliersResults"></div></div></div></div>
+  <div class="modal fade" id="labelModal" tabindex="-1"><div class="modal-dialog modal-lg"><div class="modal-content"><div class="modal-header"><h5>Label Suppliers</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="labelSuppliersResults"></div></div></div></div>
+
+<!-- Order Modal -->
+<div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="orderModalLabel">Bulk Order Summary</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="orderSummary">
+        <p>No order created yet. Please calculate costs first.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" id="confirmOrderBtn">
+          <i class="fas fa-check me-1"></i>Confirm Order
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Main JS -->
+  <script src="main.js"></script>
+</body>
+</html>
